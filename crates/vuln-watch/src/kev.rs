@@ -189,7 +189,7 @@ fn is_valid_cve_id(id: &str) -> bool {
 mod tests {
     use super::*;
 
-    // Real-shaped fixture saved under core/tests/fixtures/.
+    // The fixture travels with this crate.
     const FIXTURE: &[u8] = include_bytes!("../tests/fixtures/kev_sample.json");
 
     #[test]

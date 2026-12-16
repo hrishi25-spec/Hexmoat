@@ -3,6 +3,7 @@ name = "vulnwatch-core"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
+repository.workspace = true
 description = "All Vuln Watch logic: models, database, feed clients, matching. No web code."
 
 [dependencies]

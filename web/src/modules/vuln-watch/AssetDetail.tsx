@@ -1,14 +1,15 @@
 import { useQuery } from "@tanstack/react-query";
-import { errorMessage, listAssetMatches, listAssets } from "./api";
-import { formatDate, truncateMiddle } from "./format";
+import { errorMessage } from "../../lib/http";
+import { listAssetMatches, listAssets } from "./api";
+import { formatDate, truncateMiddle } from "../../lib/format";
+import { EcosystemBadge } from "./advisory";
 import { MatchTable } from "./MatchTable";
 import {
   ArrowLeftIcon,
-  EcosystemBadge,
   ErrorBanner,
   LoadingState,
   ShieldCheckIcon,
-} from "./ui";
+} from "../../components/ui";
 
 /**
  * One asset's detail view. VW-14: only the asset ID arrives as a

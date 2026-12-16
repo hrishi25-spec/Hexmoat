@@ -1,6 +1,7 @@
 import { QueryClientProvider } from "@tanstack/react-query";
 import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { ApiError } from "../../lib/http";
 import * as api from "./api";
 import type { Match } from "./api";
 import { MatchTable } from "./MatchTable";
@@ -108,7 +109,7 @@ describe("MatchTable per-row pending state (W-01)", () => {
 
   it("hides stale row errors once a match transitions to fixed", async () => {
     patchMock.mockRejectedValueOnce(
-      new api.ApiError(409, "Fixed match cannot be reopened"),
+      new ApiError(409, "Fixed match cannot be reopened"),
     );
 
     const { queryClient, rerender } = renderWithClient(

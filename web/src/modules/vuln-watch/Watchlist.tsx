@@ -1,16 +1,17 @@
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { errorMessage } from "../../lib/http";
 import {
   createAsset,
   deleteAsset,
-  errorMessage,
   listAssets,
   updateAsset,
 } from "./api";
 import type { Asset, Ecosystem, NewAssetInput } from "./api";
-import { formatDate, truncateMiddle } from "./format";
-import { EcosystemBadge, ErrorBanner, LoadingState, ShieldCheckIcon } from "./ui";
+import { formatDate, truncateMiddle } from "../../lib/format";
+import { EcosystemBadge } from "./advisory";
+import { ErrorBanner, LoadingState, ShieldCheckIcon } from "../../components/ui";
 
 const ECOSYSTEMS: Ecosystem[] = ["PyPI", "npm", "crates.io", "Go"];
 

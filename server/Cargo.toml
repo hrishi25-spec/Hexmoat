@@ -3,10 +3,11 @@ name = "vulnwatch-server"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-description = "Thin Axum JSON API over vulnwatch-core."
+repository.workspace = true
+description = "Security Hub's local Axum JSON API."
 
 [dependencies]
-vulnwatch-core = { path = "../core" }
+vulnwatch-core = { path = "../crates/vuln-watch" }
 # Async runtime: multi-threaded executor, TCP listener (serve), timers (sync delay/timeouts),
 # and OS signals for graceful shutdown (F-12).
 tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "time", "signal"] }
@@ -14,7 +15,7 @@ tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "time",
 # the 0.8 `/{id}` syntax. "query" unlocks the Query extractor, "json" the Json one.
 axum = { version = "0.8", default-features = false, features = ["http1", "json", "query", "tokio"] }
 # tower-http: ONLY the timeout layer. CORS is deliberately NOT enabled
-# (see the browser-attack notes in src/main.rs).
+# (see the browser security policy in src/routes/mod.rs).
 tower-http = { version = "0.6", default-features = false, features = ["timeout"] }
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"

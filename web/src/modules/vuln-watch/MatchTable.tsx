@@ -1,16 +1,11 @@
 import { Fragment, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { errorMessage, patchMatchStatus } from "./api";
+import { errorMessage } from "../../lib/http";
+import { patchMatchStatus } from "./api";
 import type { MatchDetail, MatchStatus } from "./api";
-import { formatDate, truncateMiddle } from "./format";
-import {
-  ChevronIcon,
-  EcosystemBadge,
-  ExternalLinkIcon,
-  PriorityBadge,
-  StatusBadge,
-  SummaryText,
-} from "./ui";
+import { formatDate, truncateMiddle } from "../../lib/format";
+import { ChevronIcon, ExternalLinkIcon } from "../../components/ui";
+import { EcosystemBadge, PriorityBadge, StatusBadge, SummaryText } from "./advisory";
 
 /**
  * The matches table (desktop) and card list (mobile) shared by Dashboard

@@ -1,32 +1,6 @@
-import { Fragment, useState } from "react";
-import type { Ecosystem, MatchStatus, Priority } from "./api";
-import { formatPriorityLabel, formatStatusLabel } from "./format";
-
 /* Shared visual primitives. Color comes only from the semantic tokens in
    index.css (Tailwind v4 @theme) — never raw palette classes here, so
    light/dark stay consistent. Meaning is always carried by text. */
-
-const PRIORITY_BADGE_CLASSES: Record<Priority, string> = {
-  Critical: "bg-critical-bg text-critical-text border-critical-border",
-  High: "bg-high-bg text-high-text border-high-border",
-  UpdateNow: "bg-update-bg text-update-text border-update-border",
-  Low: "bg-low-bg text-low-text border-low-border",
-};
-
-const PRIORITY_DOT_CLASSES: Record<Priority, string> = {
-  Critical: "bg-white",
-  High: "bg-high-text",
-  UpdateNow: "bg-update-text",
-  Low: "bg-low-text",
-};
-
-/* Status is quieter than priority: neutral chip, colored dot only. */
-const STATUS_DOT_CLASSES: Record<MatchStatus, string> = {
-  new: "bg-accent-solid",
-  acknowledged: "bg-update-text",
-  ignored: "bg-muted",
-  fixed: "bg-success",
-};
 
 export function BrandMark() {
   return (
@@ -45,40 +19,6 @@ export function BrandMark() {
       />
       <circle cx="16" cy="15.75" r="2.75" fill="#ffffff" />
     </svg>
-  );
-}
-
-export function PriorityBadge({ priority }: { priority: Priority }) {
-  return (
-    <span
-      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded px-2 py-0.5 text-xs font-semibold border ${PRIORITY_BADGE_CLASSES[priority]}`}
-    >
-      <span
-        aria-hidden="true"
-        className={`h-1.5 w-1.5 rounded-full ${PRIORITY_DOT_CLASSES[priority]}`}
-      />
-      {formatPriorityLabel(priority)}
-    </span>
-  );
-}
-
-export function StatusBadge({ status }: { status: MatchStatus }) {
-  return (
-    <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded border border-border bg-subtle px-2 py-0.5 text-xs font-medium text-ink">
-      <span
-        aria-hidden="true"
-        className={`h-1.5 w-1.5 rounded-full ${STATUS_DOT_CLASSES[status]}`}
-      />
-      {formatStatusLabel(status)}
-    </span>
-  );
-}
-
-export function EcosystemBadge({ ecosystem }: { ecosystem: Ecosystem }) {
-  return (
-    <span className="inline-flex items-center whitespace-nowrap rounded border border-border bg-subtle px-1.5 py-0.5 font-mono text-[11px] font-medium text-ink">
-      {ecosystem}
-    </span>
   );
 }
 
@@ -141,88 +81,6 @@ export function LoadingState({ label }: { label: string }) {
         ))}
       </div>
     </div>
-  );
-}
-
-/**
- * Render plain advisory summary text with inline `code` backtick spans
- * highlighted as monospace chips — pure React nodes, zero raw HTML.
- */
-export function SummaryText({ text }: { text: string }) {
-  if (!text) return <span>—</span>;
-  const parts = text.split(/(`[^`]+`)/g);
-  return (
-    <>
-      {parts.map((part, index) => {
-        if (part.length >= 2 && part.startsWith("`") && part.endsWith("`")) {
-          return (
-            <code
-              key={index}
-              className="mx-0.5 rounded border border-border bg-subtle px-1 py-0.5 font-mono text-[0.82em] text-ink"
-            >
-              {part.slice(1, -1)}
-            </code>
-          );
-        }
-        return <Fragment key={index}>{part}</Fragment>;
-      })}
-    </>
-  );
-}
-
-function SunIcon() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-[18px] w-[18px]">
-      <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1.75" />
-      <path
-        d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"
-        stroke="currentColor"
-        strokeWidth="1.75"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
-
-function MoonIcon() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-[18px] w-[18px]">
-      <path
-        d="M20 13.5A8 8 0 1 1 10.5 4a6.5 6.5 0 0 0 9.5 9.5Z"
-        stroke="currentColor"
-        strokeWidth="1.75"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-export function ThemeToggle() {
-  const [dark, setDark] = useState(() =>
-    document.documentElement.classList.contains("dark"),
-  );
-
-  function toggle() {
-    const next = !dark;
-    setDark(next);
-    document.documentElement.classList.toggle("dark", next);
-    try {
-      window.localStorage.setItem("vulnwatch-theme", next ? "dark" : "light");
-    } catch {
-      // Storage unavailable (privacy mode): the toggle still works.
-    }
-  }
-
-  return (
-    <button
-      type="button"
-      aria-pressed={dark}
-      aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
-      onClick={toggle}
-      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border bg-surface text-muted transition-colors hover:bg-subtle hover:text-ink"
-    >
-      {dark ? <SunIcon /> : <MoonIcon />}
-    </button>
   );
 }
 
