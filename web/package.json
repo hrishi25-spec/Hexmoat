@@ -3,6 +3,7 @@
   "description": "Security Hub web application with Vuln Watch",
   "repository": "https://github.com/hrishi25-spec/Security-Hub",
   "private": true,
+  "license": "Apache-2.0",
   "version": "0.1.0",
   "engines": {
     "node": "^20.19.0 || >=22.12.0"
