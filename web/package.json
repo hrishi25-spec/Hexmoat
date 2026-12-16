@@ -1,5 +1,7 @@
 {
   "name": "vulnwatch-web",
+  "description": "Security Hub web application with Vuln Watch",
+  "repository": "https://github.com/hrishi25-spec/Security-Hub",
   "private": true,
   "version": "0.1.0",
   "engines": {

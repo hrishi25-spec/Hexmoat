@@ -1,9 +1,10 @@
 import { useMemo, useState } from "react";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { errorMessage, listAssets, listMatches } from "./api";
+import { errorMessage } from "../../lib/http";
+import { listAssets, listMatches } from "./api";
 import type { MatchDetail, SyncReport } from "./api";
 import { MatchTable } from "./MatchTable";
-import { ErrorBanner, LoadingState, SearchIcon, ShieldCheckIcon, SyncIcon } from "./ui";
+import { ErrorBanner, LoadingState, SearchIcon, ShieldCheckIcon, SyncIcon } from "../../components/ui";
 
 type MatchFilter = "active" | "all" | "fixed" | "ignored";
 

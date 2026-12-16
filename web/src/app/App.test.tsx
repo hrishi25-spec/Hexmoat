@@ -1,12 +1,13 @@
-import { act, fireEvent, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import * as api from "./api";
-import type { SyncReport } from "./api";
+import { ApiError } from "../lib/http";
+import * as api from "../modules/vuln-watch/api";
+import type { SyncReport } from "../modules/vuln-watch/api";
 import App from "./App";
-import { deferred, makeAsset, makeMatch, renderWithClient } from "./test-utils";
+import { deferred, makeAsset, makeMatch, renderWithClient } from "../modules/vuln-watch/test-utils";
 
-vi.mock("./api", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("./api")>();
+vi.mock("../modules/vuln-watch/api", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("../modules/vuln-watch/api")>();
   return {
     ...actual,
     listAssets: vi.fn(),
@@ -29,11 +30,37 @@ const REPORT: SyncReport = {
   errors: [],
 };
 
-describe("App sync state across tab switches (F-04)", () => {
+describe("Security Hub shell", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     listAssetsMock.mockResolvedValue([makeAsset()]);
     listMatchesMock.mockResolvedValue([makeMatch()]);
+  });
+
+  it("opens on Vuln Watch and keeps the active view and watchlist count visible", async () => {
+    renderWithClient(<App />);
+    expect(screen.getByRole("heading", { level: 1, name: "Security Hub" })).toBeVisible();
+    expect(screen.getByText("Vuln Watch")).toBeVisible();
+    const nav = within(screen.getByRole("navigation", { name: "Vuln Watch views" }));
+    const dashboard = nav.getByRole("button", { name: "Dashboard" });
+    const watchlist = nav.getByRole("button", { name: /Watchlist/ });
+    expect(await within(watchlist).findByText("1")).toBeVisible();
+    expect(dashboard).toHaveAttribute("aria-pressed", "true");
+    fireEvent.click(watchlist);
+    expect(watchlist).toHaveAttribute("aria-pressed", "true");
+    expect(dashboard).toHaveAttribute("aria-pressed", "false");
+    expect(screen.getByText("Add watched asset")).toBeVisible();
+  });
+
+  it("clears the previous result when another sync is already running", async () => {
+    syncMock.mockResolvedValueOnce(REPORT).mockRejectedValueOnce(new ApiError(409, "Conflict"));
+    renderWithClient(<App />);
+    const syncNow = await screen.findByRole("button", { name: /Sync now/ });
+    fireEvent.click(syncNow);
+    expect(await screen.findByText("Sync completed")).toBeVisible();
+    fireEvent.click(syncNow);
+    expect(await screen.findByText("A sync is already running.")).toBeVisible();
+    expect(screen.queryByText("Sync completed")).not.toBeInTheDocument();
   });
 
   it("preserves pending state and the sync report when navigating away mid-sync and back", async () => {

@@ -17,6 +17,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Check launcher permissions and Bash syntax
+        run: |
+          for script in run.sh stop.sh scripts/run.sh scripts/stop.sh scripts/test-launchers.sh; do
+            test -x "$script"
+            bash -n "$script"
+          done
+          bash -n scripts/runtime.sh
+
       # Cache the registry + build artifacts; the key tracks the
       # lockfile and the pinned toolchain (rust-toolchain.toml, which
       # rustup reads automatically and installs clippy/rustfmt with).
@@ -28,21 +36,24 @@ jobs:
             ~/.cargo/git
             ~/.cargo/bin
             target
-          key: ${{ runner.os }}-cargo-${{ hashFiles('Cargo.lock', 'rust-toolchain.toml') }}
+          key: ${{ runner.os }}-cargo-${{ hashFiles('Cargo.lock', 'rust-toolchain.toml', 'Cargo.toml', 'crates/*/Cargo.toml', 'server/Cargo.toml') }}
           restore-keys: |
             ${{ runner.os }}-cargo-
 
       - name: Format check
         run: cargo fmt --check
 
+      - name: Check workspace
+        run: cargo check --locked --workspace
+
       - name: Clippy (warnings denied)
-        run: cargo clippy --locked --all-targets -- -D warnings
+        run: cargo clippy --locked --workspace --all-targets -- -D warnings
 
       - name: Tests
         run: cargo test --locked --workspace
 
       - name: Install cargo-audit
-        run: cargo install cargo-audit --locked
+        run: cargo install cargo-audit --locked --force
 
       - name: Audit (RustSec)
         run: cargo audit
@@ -61,6 +72,9 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: web/package-lock.json
+
+      - name: Launcher lifecycle checks
+        run: ../scripts/test-launchers.sh
 
       - name: Install dependencies (from lockfile)
         run: npm ci

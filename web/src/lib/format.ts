@@ -1,5 +1,3 @@
-import type { MatchStatus, Priority } from "./api";
-
 /**
  * Format an ISO timestamp from the API for display.
  * Uses the browser's locale date format instead of showing the raw
@@ -27,26 +25,4 @@ export function truncateMiddle(value: string, maxLength = 20): string {
   const tailLength = 4;
   const headLength = maxLength - 3 - tailLength; // 3 = the ellipsis
   return `${value.slice(0, headLength)}...${value.slice(-tailLength)}`;
-}
-
-export function formatPriorityLabel(priority: Priority): string {
-  switch (priority) {
-    case "UpdateNow":
-      return "Update Now";
-    default:
-      return priority;
-  }
-}
-
-export function formatStatusLabel(status: MatchStatus): string {
-  switch (status) {
-    case "new":
-      return "New";
-    case "acknowledged":
-      return "Acknowledged";
-    case "ignored":
-      return "Ignored";
-    case "fixed":
-      return "Fixed";
-  }
 }

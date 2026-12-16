@@ -71,7 +71,7 @@ export function deferred<T>() {
 }
 
 /** Render with a fresh, retry-free QueryClient (the app's real client
- *  lives in main.tsx; tests must not inherit its 4xx-retry policy). */
+ *  lives in app/providers.tsx; tests must not inherit its 4xx-retry policy). */
 export function renderWithClient(ui: ReactElement) {
   const queryClient = new QueryClient({
     defaultOptions: {

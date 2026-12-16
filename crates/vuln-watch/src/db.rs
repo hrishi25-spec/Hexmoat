@@ -141,10 +141,10 @@ pub async fn connect(database_url: &str, max_connections: u32) -> Result<SqliteP
 
 /// Apply all migrations from the workspace-root `migrations/` folder.
 /// `sqlx::migrate!` resolves the path relative to this crate's manifest
-/// dir (`core/`), hence `"../migrations"`. Already-applied migrations
+/// dir (`crates/vuln-watch/`). Already-applied migrations
 /// are recorded in the `_sqlx_migrations` table and skipped.
 pub async fn migrate(pool: &SqlitePool) -> Result<(), AppError> {
-    sqlx::migrate!("../migrations")
+    sqlx::migrate!("../../migrations")
         .run(pool)
         .await
         .map_err(|e| AppError::Database(format!("migration failed: {e}")))?;
