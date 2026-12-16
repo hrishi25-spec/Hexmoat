@@ -1,12 +1,48 @@
+<div align="center">
+
 # Security Hub
 
-Security Hub is a local-first workspace for personal security monitoring and defensive research. Its first module, **Vuln Watch**, answers a practical question. Which advisories affect the exact package versions I use, and what should I review first?
+**Your local-first workspace for defensive cybersecurity.**
 
-Add a package in **Watchlist**, then select **Sync now** on the dashboard. Vuln Watch queries OSV, groups advisory aliases and uses CISA's Known Exploited Vulnerabilities (KEV) catalog to prioritize the results. Open a finding to see its aliases, severity, dates and available fixed versions. You can acknowledge, ignore or reopen a finding.
+Vulnerability intelligence today. A unified personal security platform tomorrow.
 
-![Security Hub displaying Vuln Watch results for the public lodash sample](docs/implementation/screenshots/phase-0-dashboard.png)
+[![CI](https://github.com/hrishi25-spec/Security-Hub/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/hrishi25-spec/Security-Hub/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/hrishi25-spec/Security-Hub?label=release)](https://github.com/hrishi25-spec/Security-Hub/releases)
+![Rust](https://img.shields.io/badge/Rust-backend-CE422B?logo=rust&logoColor=white)
+![React](https://img.shields.io/badge/React-frontend-149ECA?logo=react&logoColor=white)
+![Local first](https://img.shields.io/badge/deployment-local--first-475569)
 
-The [mobile view](docs/implementation/screenshots/phase-0-mobile.png) and desktop capture above show the Phase 0 shell with a single sample package. Live results change over time. The [original dashboard](docs/modules/vuln-watch/screenshots/dashboard-dark.png), [watchlist](docs/modules/vuln-watch/screenshots/watchlist-light.png) and [asset detail](docs/modules/vuln-watch/screenshots/asset-detail-light.png) document the earlier Vuln Watch interface.
+[Quick start](#run-locally) · [Features](#whats-available) · [Architecture](#architecture-and-stack) · [Roadmap](docs/roadmap.md) · [Security](SECURITY.md)
+
+</div>
+
+---
+
+## Overview
+
+Security Hub brings personal security monitoring and defensive research into a single modular workspace. Its first working module, **Vuln Watch**, helps answer a practical question: which advisories affect the exact software versions I use, and what should I review first?
+
+- **Version-aware vulnerability matching** using OSV for npm, PyPI, crates.io and Go packages.
+- **Exploitation-aware prioritization** using the CISA Known Exploited Vulnerabilities (KEV) catalog.
+- **Actionable findings** with advisory aliases, severity, dates, available fixed versions and persistent review statuses.
+- **Local-first operation** with SQLite persistence, a responsive dashboard and no required API key.
+
+Add a package in the Watchlist, select **Sync now**, and review prioritized findings. Inventory and synchronization are currently manual; automatic discovery and scheduled scans are planned.
+
+## Interface
+
+![Security Hub desktop dashboard showing Vuln Watch findings for a public sample package](docs/implementation/screenshots/phase-0-dashboard.png)
+
+<details>
+<summary>Mobile interface and additional views</summary>
+
+<p align="center"><img src="docs/implementation/screenshots/phase-0-mobile.png" alt="Security Hub mobile interface" width="320"></p>
+
+Earlier Vuln Watch views: [dashboard](docs/modules/vuln-watch/screenshots/dashboard-dark.png) · [watchlist](docs/modules/vuln-watch/screenshots/watchlist-light.png) · [asset detail](docs/modules/vuln-watch/screenshots/asset-detail-light.png).
+
+</details>
+
+Screenshots show sample data; live advisory results change over time.
 
 ## What's available
 
@@ -81,3 +117,18 @@ The [contribution guide](CONTRIBUTING.md) covers separate server and UI commands
 - Sync sends watched package names, ecosystems and versions to OSV over HTTPS. The backend downloads CISA KEV. Notes and local status choices stay in SQLite. The database has no application-level encryption.
 - Watchlists are manual and require exact versions for npm, PyPI, crates.io or Go. Feed coverage varies. An empty list alone cannot establish that software is safe.
 - Sync is sequential and user-triggered. A failed OSV query preserves previous findings for that asset. Only sync can set or clear `fixed`. Review [module limitations](docs/modules/vuln-watch/README.md#known-limitations) before interpreting changes.
+
+## Project documentation
+
+| Resource | Description |
+| --- | --- |
+| [Architecture](docs/architecture.md) | Module boundaries and data flow |
+| [Roadmap](docs/roadmap.md) | Planned development milestones |
+| [Vuln Watch guide](docs/modules/vuln-watch/README.md) | Detailed usage, API and limitations |
+| [Phase 0 report](docs/implementation/phase-0-report.md) | Restructuring and verification evidence |
+| [Contributing](CONTRIBUTING.md) | Development and review workflow |
+| [Security policy](SECURITY.md) | Deployment boundaries and reporting guidance |
+
+## Project status
+
+Security Hub is under active development. Only Vuln Watch is currently implemented. This project is a personal defensive security tool, not a substitute for comprehensive enterprise security monitoring. See the [release history](https://github.com/hrishi25-spec/Security-Hub/releases) for published milestones.
