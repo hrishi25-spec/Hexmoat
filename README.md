@@ -8,6 +8,7 @@ Vulnerability intelligence today. A unified personal security platform tomorrow.
 
 [![CI](https://github.com/hrishi25-spec/Security-Hub/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/hrishi25-spec/Security-Hub/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/hrishi25-spec/Security-Hub?label=release)](https://github.com/hrishi25-spec/Security-Hub/releases)
+[![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 ![Rust](https://img.shields.io/badge/Rust-backend-CE422B?logo=rust&logoColor=white)
 ![React](https://img.shields.io/badge/React-frontend-149ECA?logo=react&logoColor=white)
 ![Local first](https://img.shields.io/badge/deployment-local--first-475569)
@@ -132,3 +133,7 @@ The [contribution guide](CONTRIBUTING.md) covers separate server and UI commands
 ## Project status
 
 Security Hub is under active development. Only Vuln Watch is currently implemented. This project is a personal defensive security tool, not a substitute for comprehensive enterprise security monitoring. See the [release history](https://github.com/hrishi25-spec/Security-Hub/releases) for published milestones.
+
+## License
+
+Security Hub is licensed under the [Apache License, Version 2.0](LICENSE). Third-party dependencies and assets remain subject to their respective licenses.
