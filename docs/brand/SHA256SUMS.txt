@@ -4,7 +4,7 @@ d0b03e1f6b378fff9a8638d55c4eaaf5a4e4e043f4bac3d930b7b2940af76156  ./banners/gith
 0a137f760af96eac1aa78aeb6757b95bf2cafc546ec8df2837fecc44144d7a6d  ./banners/github-social-preview.svg
 d3696b5021858a2fcc3bd2615d581bdf882f39567128d185114f5daeb3d8a08e  ./banners/open-graph.png
 51358d80fc36f5d1c8da2998f97dcf909f605e5d0b3d0bd94718eb2b548ac852  ./banners/open-graph.svg
-034f54e8c9f34ac62f650f5caa6138dd9f5169a0bb5bf2c3537bf6ace845660a  ./BRAND_GUIDELINES.md
+a4f81ed2ecb3fea873cd73afe14b1922a37e31074015ad018f731142b7d17a9d  ./BRAND_GUIDELINES.md
 5b3629633ae0d633d6bb37a63cb42cd4fb2b395a8f5553b063aaa828b9340361  ./design-tokens/colors.css
 96c774be6d2dc9b7de833bf085ffd99b9ef08b8bc498f1e7371a79613ebe0589  ./design-tokens/contrast.md
 81e7f9a5d9232f0caf988d16be69fc008a00c2dc07b5792d0b60a367c792d52f  ./design-tokens/theme.css
@@ -48,7 +48,7 @@ d1f8a7581bbbf80e038c53835ebb88385c4f6f3ff444b4701492bba1a27376f6  ./logos/symbol
 591439c027e796d4b21624066b4b4e151ec2686a097d2fc837098a685ca64d8b  ./logos/wordmark-mono-ink.svg
 7ff7e2959950f7ce753a6490e60ded63882a59590f47e0ac77df732c844e95b9  ./logos/wordmark-mono-reversed.png
 336277b446affe6f80d85684eb05842b74dbde93e72bd5c82bf66cf4e82b9a80  ./logos/wordmark-mono-reversed.svg
-bc2b081e8b460d962b5de8124d6d1ffa5c97d66f5860dd3132f4d0f6b56a26f9  ./README.md
+2b931b7db01396775bd9ede3ede3609aa500f512bda90713b536ba937cb1ca9c  ./README.md
 6d32ae1901c8e4f980f5203c0528a1ebe0c9c22b201b8fa2915f2920f8188b43  ./scripts/export_text_assets.py
 fab1ff54336cee779f1256b3bce64e1bf718262e24e9517a7c22c9f912484650  ./source/live-text/banners/github-readme.svg
 c31caae4c76093df91fda89587da519089b8f08b067c68f437c22da86bece003  ./source/live-text/banners/github-social-preview.svg
