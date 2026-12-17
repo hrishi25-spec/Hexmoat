@@ -1,0 +1,16 @@
+:root {
+  --hexmoat-night: #121611; /* Primary dark ground */
+  --hexmoat-keep: #1C2420; /* Dark panels */
+  --hexmoat-parchment: #F3F0E7; /* Primary light ground */
+  --hexmoat-bone: #E6E1D4; /* Light panels */
+  --hexmoat-ink: #1A1F1A; /* Primary text on light */
+  --hexmoat-stone: #5C665E; /* Muted text on light */
+  --hexmoat-mist: #A7AFA4; /* Muted text on dark */
+  --hexmoat-line: #C8C0B0; /* Light dividers */
+  --hexmoat-line-night: #2C352F; /* Dark dividers */
+  --hexmoat-copper: #C4622D; /* Brand gate/accent */
+  --hexmoat-copper-bright: #E08A4A; /* Copper text on dark */
+  --hexmoat-copper-deep: #8C3E16; /* Copper text on light */
+  --hexmoat-verdi: #1F6F62; /* Positive status on light */
+  --hexmoat-verdi-bright: #3E9A88; /* Positive status on dark */
+}

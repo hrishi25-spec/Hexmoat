@@ -1,13 +1,13 @@
-# Security Hub architecture
+# Hexmoat architecture
 
-Security Hub runs one Rust API and one React application on a trusted workstation. The Rust server links the domain code directly. Vite serves the development UI or previews the built assets, and both modes proxy `/api`. SQLite is the only application datastore.
+Hexmoat runs one Rust API and one React application on a trusted workstation. The Rust server links the domain code directly. Vite serves the development UI or previews the built assets, and both modes proxy `/api`. SQLite is the only application datastore.
 
 ## Request path
 
 ```mermaid
 flowchart LR
     subgraph Local["Local workstation"]
-        UI["Browser · Security Hub shell"] -->|"relative /api requests"| Vite["Vite dev or preview"]
+        UI["Browser · Hexmoat shell"] -->|"relative /api requests"| Vite["Vite dev or preview"]
         Vite -->|"loopback HTTP"| Policy["Axum guards"]
         Policy --> Routes["Vuln Watch handlers"]
         Routes --> Module["vulnwatch-core"]
@@ -18,6 +18,10 @@ flowchart LR
 ```
 
 A browser uses one origin. The proxy changes the upstream Host header to the backend host and port. Production assets include a restrictive CSP before the scripts and styles. The development server uses hot module replacement and omits that build-only policy. Serving `web/dist` alone leaves the relative API paths without a backend.
+
+## Presentation and brand
+
+The visual identity is a presentation layer, not an architectural boundary. [`docs/brand/`](brand/README.md) holds the official guidelines, design tokens, outlined logo lockups, banners, icons and font licence notices. The React app self-hosts the approved fonts through pinned `@fontsource-variable` packages and maps the Hexmoat palette onto the existing semantic Tailwind tokens in `web/src/index.css`. The shell renders the Keep symbol inline and keeps the wordmark as text. `web/public/` holds the favicon and touch icon. No runtime request reaches an external font or asset host, and the production CSP keeps `font-src 'self'` and `img-src 'self' data:`.
 
 ## Ownership and dependencies
 

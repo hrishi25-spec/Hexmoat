@@ -573,7 +573,7 @@ export function WatchlistView({
             <button
               type="submit"
               disabled={formBusy}
-              className="flex-1 rounded-lg bg-accent-solid px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-solid-hover disabled:cursor-not-allowed disabled:opacity-50"
+              className="flex-1 rounded-lg bg-accent-solid px-4 py-2 text-sm font-medium text-accent-contrast hover:bg-accent-solid-hover hover:text-accent-hover-contrast active:bg-accent-solid-hover active:text-accent-hover-contrast disabled:cursor-not-allowed disabled:opacity-50"
             >
               {saveMutation.isPending
                 ? "Saving…"

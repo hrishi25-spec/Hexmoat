@@ -1,0 +1,20 @@
+@import "./colors.css";
+@import "./typography.css";
+:root, [data-theme="light"] {
+  --hexmoat-bg: var(--hexmoat-parchment);
+  --hexmoat-panel: var(--hexmoat-bone);
+  --hexmoat-text: var(--hexmoat-ink);
+  --hexmoat-muted: var(--hexmoat-stone);
+  --hexmoat-border: var(--hexmoat-line);
+  --hexmoat-accent-text: var(--hexmoat-copper-deep);
+  --hexmoat-positive: var(--hexmoat-verdi);
+}
+[data-theme="dark"] {
+  --hexmoat-bg: var(--hexmoat-night);
+  --hexmoat-panel: var(--hexmoat-keep);
+  --hexmoat-text: var(--hexmoat-parchment);
+  --hexmoat-muted: var(--hexmoat-mist);
+  --hexmoat-border: var(--hexmoat-line-night);
+  --hexmoat-accent-text: var(--hexmoat-copper-bright);
+  --hexmoat-positive: var(--hexmoat-verdi-bright);
+}

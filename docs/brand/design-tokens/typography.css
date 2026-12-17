@@ -1,0 +1,9 @@
+/* Self-host the three font families; no network requests or font binaries in this kit. */
+:root {
+  --hexmoat-font-display: "Space Grotesk", system-ui, sans-serif;
+  --hexmoat-font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+  --hexmoat-font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --hexmoat-tracking-brand: 0.14em;
+  --hexmoat-radius-small: 2px;
+  --hexmoat-radius-icon: 22%;
+}

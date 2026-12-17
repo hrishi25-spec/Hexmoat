@@ -1,4 +1,4 @@
-//! HTTP policy shared by every Security Hub route.
+//! HTTP policy shared by every Hexmoat route.
 //!
 //! The unauthenticated API accepts only loopback Host values at the
 //! listening port. This rejects DNS rebinding before request processing.

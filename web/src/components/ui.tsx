@@ -2,22 +2,25 @@
    index.css (Tailwind v4 @theme) — never raw palette classes here, so
    light/dark stay consistent. Meaning is always carried by text. */
 
+/* Official Hexmoat "Keep" symbol: outer hexagonal curtain, empty
+   courtyard and the east-facing copper gate. Geometry is copied
+   verbatim from the brand kit (tokens.json / marks.tsx); do not
+   redraw, rotate or recolour the gate. Decorative here because the
+   adjacent heading carries the Hexmoat name. */
 export function BrandMark() {
   return (
     <svg
       aria-hidden="true"
-      viewBox="0 0 32 32"
-      className="h-8 w-8 shrink-0"
-      fill="none"
+      focusable="false"
+      viewBox="0 0 100 100"
+      className="h-8 w-8 shrink-0 text-ink"
     >
-      <rect width="32" height="32" rx="7" className="fill-accent-solid" />
+      <rect x="65.59" y="44" width="22.52" height="12" className="fill-gate" />
       <path
-        d="M16 6.25L23.75 9.65V15.6C23.75 20.5 20.45 24.75 16 26.15C11.55 24.75 8.25 20.5 8.25 15.6V9.65L16 6.25Z"
-        stroke="#ffffff"
-        strokeWidth="1.75"
-        strokeLinejoin="round"
+        fill="currentColor"
+        fillRule="evenodd"
+        d="M50 6L88.11 28L88.11 72L50 94L11.89 72L11.89 28Z M50 32L34.41 41L34.41 59L50 68L65.59 59L65.59 56L110 56L110 44L65.59 44L65.59 41Z"
       />
-      <circle cx="16" cy="15.75" r="2.75" fill="#ffffff" />
     </svg>
   );
 }

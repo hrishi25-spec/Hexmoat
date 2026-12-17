@@ -3,7 +3,7 @@
 set -euo pipefail
 repo=$(cd -P -- "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 work=$(mktemp -d)
-root="$work/Security Hub"
+root="$work/Hexmoat Checkout"
 decoy=
 cleanup() {
   if [[ -x $root/stop.sh ]]; then "$root/stop.sh" >/dev/null; fi
@@ -78,6 +78,6 @@ start
 kill -TERM "$vite"
 wait_for_exit 1
 "$root/scripts/stop.sh" > stop.log
-grep -Fq 'Security Hub is not running.' stop.log
+grep -Fq 'Hexmoat is not running.' stop.log
 kill -0 "$decoy"
 echo "Launcher lifecycle checks passed."

@@ -1,8 +1,8 @@
 # Vuln Watch
 
-The original Vuln Watch guide is preserved here for the first [Security Hub](../../../README.md)
+The original Vuln Watch guide is preserved here for the first [Hexmoat](../../../README.md)
 module. Run commands from the repository root. The screenshots predate the
-Security Hub shell. The [lead review](REVIEW.md), [audit](audit.md) and
+Hexmoat shell. The [lead review](REVIEW.md), [audit](audit.md) and
 [review screenshots](review-screenshots/) describe their original revisions.
 Historical paths and findings in those reports refer to the trees reviewed.
 See the [Phase 0 report](../../implementation/phase-0-report.md) for the restructuring.

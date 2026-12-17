@@ -30,7 +30,7 @@ const REPORT: SyncReport = {
   errors: [],
 };
 
-describe("Security Hub shell", () => {
+describe("Hexmoat shell", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     listAssetsMock.mockResolvedValue([makeAsset()]);
@@ -39,7 +39,7 @@ describe("Security Hub shell", () => {
 
   it("opens on Vuln Watch and keeps the active view and watchlist count visible", async () => {
     renderWithClient(<App />);
-    expect(screen.getByRole("heading", { level: 1, name: "Security Hub" })).toBeVisible();
+    expect(screen.getByRole("heading", { level: 1, name: "Hexmoat" })).toBeVisible();
     expect(screen.getByText("Vuln Watch")).toBeVisible();
     const nav = within(screen.getByRole("navigation", { name: "Vuln Watch views" }));
     const dashboard = nav.getByRole("button", { name: "Dashboard" });
