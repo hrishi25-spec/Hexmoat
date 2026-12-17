@@ -56,6 +56,8 @@ Use the original square Night favicon and rounded (22% corner radius) Night app 
 
 Calm, specific, precise. Name the issue and evidence. Avoid martial imagery, alarmist language, and unverifiable promises. Separate current features from planned ones.
 
-## Release note
+## Brand rights and attribution
 
-The project owner confirmed name availability; no independent legal clearance was performed for this package. Project code uses Apache 2.0; do not automatically infer trademark permissions or change the licensing of fonts or artwork. No fonts are redistributed.
+**Created with Grok.** The Keep concept originated in Grok-generated artwork, with subsequent typography adaptation and integration into Hexmoat. See the [brand and trademark policy](../../TRADEMARKS.md) and [NOTICE](../../NOTICE) for identity usage, provenance and third-party rights.
+
+The project owner confirmed name availability; no independent legal clearance was performed. Applicable provider permission and trademark conflict clearance remain unverified. Project code uses Apache 2.0; do not infer trademark permissions, exclusive artwork ownership or changes to third-party licenses from this document. The brand kit does not redistribute font binaries; the application bundles fonts with their OFL notices.

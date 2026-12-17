@@ -4,6 +4,8 @@
 
 Open-source cybersecurity intelligence and security posture management platform. The identity is **The Keep** (Design 3, originally created by Grok): an outer hexagonal curtain, an empty courtyard and an east-facing copper gate. Preserve the geometry, proportions and gate colour.
 
+**Created with Grok.** See the [brand and trademark policy](../../TRADEMARKS.md) and [NOTICE](../../NOTICE) for permitted identity usage, artwork provenance and third-party rights. Attribution is not a substitute for any required provider permission.
+
 ## Contents
 
 | Path | What it is |
@@ -62,4 +64,4 @@ The committed files under `logos/` and `banners/` are the verified outputs. `sym
 
 The assets came from the owner-supplied **Hexmoat Brand Kit v1.0**. Its `SHA256SUMS.txt` was verified before import. Text-bearing kit sources were outlined with Inkscape 1.4.4 and the exact approved fonts; the geometry was not redrawn. Do not rotate, reflect, distort, recolour, outline, shadow or place the mark over busy imagery.
 
-[`SHA256SUMS.txt`](SHA256SUMS.txt) records the committed brand files. Verify with `cd docs/brand && sha256sum -c SHA256SUMS.txt`.
+[`SHA256SUMS.txt`](SHA256SUMS.txt) records the committed brand files, including this documentation. Verify with `cd docs/brand && sha256sum -c SHA256SUMS.txt`.
