@@ -4,6 +4,8 @@
 
 Open-source cybersecurity intelligence and security posture management.
 
+<sub>Brand artwork: Created with Grok.</sub>
+
 [![CI](https://github.com/hrishi25-spec/Hexmoat/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/hrishi25-spec/Hexmoat/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/hrishi25-spec/Hexmoat?label=release)](https://github.com/hrishi25-spec/Hexmoat/releases)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
@@ -135,6 +137,7 @@ The [contribution guide](CONTRIBUTING.md) covers separate server and UI commands
 | [Architecture](docs/architecture.md) | Module boundaries and data flow |
 | [Roadmap](docs/roadmap.md) | Product ecosystem and planned development phases |
 | [Brand](docs/brand/README.md) | Identity guidelines, tokens, logo files and font notices |
+| [Brand and trademark policy](TRADEMARKS.md) | Permitted brand use, artwork provenance and third-party rights |
 | [Vuln Watch guide](docs/modules/vuln-watch/README.md) | Detailed usage, API and limitations |
 | [Phase 0 report](docs/implementation/phase-0-report.md) | Restructuring and verification evidence |
 | [Phase 0.5 report](docs/implementation/phase-0.5-report.md) | Rebranding, visual identity and verification evidence |
@@ -147,4 +150,4 @@ Hexmoat is under active development. Only Vuln Watch is currently implemented. T
 
 ## License
 
-Hexmoat is licensed under the [Apache License, Version 2.0](LICENSE). Third-party dependencies, fonts and assets remain subject to their respective licenses; see [brand font notices](docs/brand/fonts/) for the self-hosted typefaces.
+Hexmoat software is licensed under the [Apache License, Version 2.0](LICENSE). See the [brand and trademark policy](TRADEMARKS.md) for use of the Hexmoat identity and [NOTICE](NOTICE) for attribution. Third-party dependencies, fonts and assets remain subject to their respective licenses; see [brand font notices](docs/brand/fonts/) for the self-hosted typefaces.
