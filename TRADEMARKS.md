@@ -28,7 +28,7 @@ The maintainer reserves applicable brand rights only to the extent they exist an
 
 **Created with Grok.** The Keep concept originated in Grok-generated artwork selected by the project owner, with subsequent typography adaptation and integration. Hexmoat is independent and is not affiliated with or endorsed by Grok or its provider.
 
-The provider's applicable [consumer terms](https://x.ai/legal/terms-of-service) and [brand guidelines](https://spacexsi.com/legal/brand-guidelines) must be reviewed for the generation and intended use. Attribution does not itself establish permission. Confirmation of the applicable terms and any required provider permission for publication, redistribution and commercial use remains pending; the project does not represent that those rights have been cleared. This policy grants no third-party rights that the maintainer does not hold.
+On 17 December 2026, the project owner confirmed that they may use the Grok-generated artwork as their own for Hexmoat. The project records this as the owner's confirmation of artwork usage permission, not an independent legal determination. The artwork remains subject to the provider's applicable [consumer terms](https://x.ai/legal/terms-of-service) and [brand guidelines](https://spacexsi.com/legal/brand-guidelines), including any applicable attribution requirements. Independent copyright and trademark clearance has not been performed. This policy grants no third-party rights that the maintainer does not hold.
 
 Space Grotesk, Plus Jakarta Sans and JetBrains Mono are subject to their respective SIL Open Font License 1.1 notices in [docs/brand/fonts](docs/brand/fonts/). Other third-party materials remain subject to their own licenses. See also [NOTICE](NOTICE).
 
