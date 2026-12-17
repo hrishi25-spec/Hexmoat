@@ -1,6 +1,6 @@
-# Contributing to Security Hub
+# Contributing to Hexmoat
 
-Start with [the project](https://github.com/hrishi25-spec/Security-Hub), [architecture](docs/architecture.md), [security policy](SECURITY.md) and [roadmap](docs/roadmap.md). Keep each change small enough to review and reverse. A roadmap item needs its own agreed scope before implementation.
+Start with [the project](https://github.com/hrishi25-spec/Hexmoat), [architecture](docs/architecture.md), [security policy](SECURITY.md) and [roadmap](docs/roadmap.md). Keep each change small enough to review and reverse. A roadmap item needs its own agreed scope before implementation.
 
 ## Development environment
 
@@ -29,11 +29,14 @@ DATABASE_URL="sqlite://$test_dir/check.db" BIND_ADDR=127.0.0.1:3100 ./run.sh dev
 
 Use only synthetic assets. Check the resolved database path in the startup log before making changes.
 
+Never point a test, migration check or verification command at the user's existing `vulnwatch.db`, even read-only. Opening it can checkpoint the WAL and remove its sidecars when the connection closes. If compatibility with real data must be checked, first stop anything using it and copy the database **and** any `-wal`/`-shm` files into a private temporary directory, then run every command against that snapshot. Do not reconstruct or delete the original sidecars. Prefer synthetic fixtures for deterministic tests.
+
 ## Where changes belong
 
 - Domain behavior and fixtures go in `crates/vuln-watch/`. HTTP contracts belong in `server/src/routes/vuln_watch.rs`. Keep common HTTP policy in `server/src/routes/mod.rs`.
 - Put navigation and providers in `web/src/app/`. Keep module views, operations, types and their tests in `web/src/modules/vuln-watch/`. Shared components and utilities must not import module business logic.
 - Keep React state scoped to the UI it controls. Reuse the query cache and abort signals. Use semantic colors from `index.css`, accessible controls and safe text rendering. Check desktop, narrow screens and both themes.
+- Put brand assets in `docs/brand/` following its [guidelines](docs/brand/BRAND_GUIDELINES.md), and app-served icons in `web/public/`. Do not redraw the Keep, recolour the gate or load fonts from a third-party host.
 - Keep implementations in `scripts/` and root commands compatible. Document changed workflows and API behavior in the same change. Keep historical reviews tied to their original revisions.
 
 ## Checks before review
@@ -65,6 +68,6 @@ Follow [SECURITY.md](SECURITY.md). Check the actual API and UI together for cont
 
 ## Branches and review
 
-Inspect `git status` first. Branch from the intended base with a descriptive name such as `refactor/security-hub-foundation`, `fix/…` or `feat/…`. Preserve other contributors' changes and existing history. Avoid unrelated cleanup.
+Inspect `git status` first. Branch from the intended base with a descriptive name such as `refactor/hexmoat-rebrand`, `fix/…` or `feat/…`. Preserve other contributors' changes and existing history. Avoid unrelated cleanup.
 
 Provide a short change summary, affected contracts and trust boundaries, checks with outcomes, known limitations and any migration steps. Include sanitized before/after captures for visible changes. Request review of security-sensitive code and data migrations before integration. Resolve regressions or explicitly report unverified checks.

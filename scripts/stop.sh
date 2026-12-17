@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Stop only Security Hub instances launched from this checkout on Linux.
+# Stop only Hexmoat instances launched from this checkout on Linux.
 set -euo pipefail
 
 ROOT=$(cd -P -- "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && pwd)
 # shellcheck source=scripts/runtime.sh
 source "$ROOT/scripts/runtime.sh"
-[[ -d /proc/self ]] || { echo "Stopping Security Hub requires Linux /proc." >&2; exit 1; }
+[[ -d /proc/self ]] || { echo "Stopping Hexmoat requires Linux /proc." >&2; exit 1; }
 
 # Match the interpreter and the exact script argument. Shell commands that
 # mention run.sh, including a shell invoking this script, must be left alone.
@@ -67,16 +67,16 @@ stop_owned() {
       sleep 0.1
     done
   done
-  echo "Failed to stop Security Hub processes: ${pids[*]}" >&2
+  echo "Failed to stop Hexmoat processes: ${pids[*]}" >&2
   exit 1
 }
 
 stop_owned is_launcher
 stop_owned is_service
 if (( stopped )); then
-  echo "Stopped Security Hub."
+  echo "Stopped Hexmoat."
 else
-  echo "Security Hub is not running."
+  echo "Hexmoat is not running."
 fi
 
 # Port checks are informational only. A listener is never proof of ownership.

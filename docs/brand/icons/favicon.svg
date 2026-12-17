@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Hexmoat">
+  <rect width="100" height="100" fill="#121611"/>
+  <g transform="translate(50 50) scale(0.9) translate(-50 -50)">
+    <rect x="65.59" y="44" width="22.52" height="12" fill="#C4622D"/>
+    <path fill="#F3F0E7" fill-rule="evenodd" d="M50 6L88.11 28L88.11 72L50 94L11.89 72L11.89 28Z M50 32L34.41 41L34.41 59L50 68L65.59 59L65.59 56L110 56L110 44L65.59 44L65.59 41Z"/>
+  </g>
+</svg>

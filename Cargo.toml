@@ -1,4 +1,4 @@
-# Security Hub builds one server with its domain modules linked in.
+# Hexmoat builds one server with its domain modules linked in.
 [workspace]
 resolver = "2"
 members = ["crates/vuln-watch", "server"]
@@ -8,4 +8,4 @@ members = ["crates/vuln-watch", "server"]
 version = "0.1.0"
 edition = "2021"
 license = "Apache-2.0"
-repository = "https://github.com/hrishi25-spec/Security-Hub"
+repository = "https://github.com/hrishi25-spec/Hexmoat"

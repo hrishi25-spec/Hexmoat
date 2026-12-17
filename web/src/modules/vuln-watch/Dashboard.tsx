@@ -350,7 +350,7 @@ export function DashboardView({
             type="button"
             disabled={syncPending}
             onClick={onSync}
-            className="inline-flex h-8 items-center gap-2 rounded-md bg-accent-solid px-3.5 text-sm font-medium text-white transition-colors hover:bg-accent-solid-hover disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex h-8 items-center gap-2 rounded-md bg-accent-solid px-3.5 text-sm font-medium text-accent-contrast hover:bg-accent-solid-hover hover:text-accent-hover-contrast active:bg-accent-solid-hover active:text-accent-hover-contrast disabled:cursor-not-allowed disabled:opacity-60"
           >
             <SyncIcon spinning={syncPending} />
             <span>{syncPending ? "Syncing…" : "Sync now"}</span>

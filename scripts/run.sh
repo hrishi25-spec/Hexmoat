@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build and run Security Hub with Vuln Watch.
+# Build and run Hexmoat with Vuln Watch.
 # Usage: ./run.sh [dev|prod]
 #   prod (default): release backend + production preview on :4173
 #   dev:            debug backend + Vite dev server (hot reload) on :5173
@@ -283,7 +283,7 @@ main() {
     start_backend debug
     start_frontend "http://localhost:$frontend_port" "Vite dev server" ./node_modules/.bin/vite --strictPort
     open_browser "http://localhost:$frontend_port"
-    printf '\n%sSecurity Hub (dev) -> http://localhost:%s   (API: http://%s:%s)   Frontend hot-reloads; restart this script after Rust changes. Ctrl+C to stop.%s\n\n' \
+    printf '\n%sHexmoat (dev) -> http://localhost:%s   (API: http://%s:%s)   Frontend hot-reloads; restart this script after Rust changes. Ctrl+C to stop.%s\n\n' \
       "$C_OK" "$frontend_port" "$connect_host" "$port" "$C_OFF"
     wait_for_services "Frontend dev server"
   else
@@ -292,7 +292,7 @@ main() {
     ( cd web && npm run build ) || die "Frontend build failed."
     start_frontend "http://localhost:$frontend_port" "frontend preview" ./node_modules/.bin/vite preview --strictPort
     open_browser "http://localhost:$frontend_port"
-    printf '\n%sSecurity Hub is running -> http://localhost:%s   (API: http://%s:%s)   Press Ctrl+C to stop.%s\n\n' \
+    printf '\n%sHexmoat is running -> http://localhost:%s   (API: http://%s:%s)   Press Ctrl+C to stop.%s\n\n' \
       "$C_OK" "$frontend_port" "$connect_host" "$port" "$C_OFF"
     wait_for_services "Frontend preview"
   fi

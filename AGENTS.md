@@ -1,6 +1,6 @@
-# Security Hub agent instructions
+# Hexmoat agent instructions
 
-[Security Hub](https://github.com/hrishi25-spec/Security-Hub) is a local-first modular monolith for personal defensive security. Vuln Watch is the only implemented module. Mini SIEM, Network Monitor, Phishing Analyzer, Secure Share and CTF Notebook are [planned](docs/roadmap.md). Implement only the requested scope.
+[Hexmoat](https://github.com/hrishi25-spec/Hexmoat) is a local-first modular monolith for personal defensive security. Vuln Watch is the only implemented module. Asset Intelligence, Threat Intelligence, Attack Surface Monitoring, Risk & Posture and Security Reporting are [planned](docs/roadmap.md). Implement only the requested scope.
 
 ## Before changes
 
@@ -14,13 +14,14 @@
 - `server/` (`vulnwatch-server`) owns Tokio startup and shutdown, Axum policy in `src/routes/mod.rs` and Vuln Watch handlers in `src/routes/vuln_watch.rs`. Preserve the [API contract](docs/modules/vuln-watch/README.md#api).
 - `web/` uses React, strict TypeScript, Vite, Tailwind CSS, TanStack Query and Vitest. Put navigation and providers in `src/app/`, views, typed requests and tests in `src/modules/vuln-watch/`, reusable UI in `src/components/` and shared transport and helpers in `src/lib/`. Respect query keys, cancellation, semantic colors, keyboard access, mobile layouts and both themes.
 - Keep root `run.sh` and `stop.sh` compatible with `scripts/`. See [architecture](docs/architecture.md) for ownership and [CONTRIBUTING.md](CONTRIBUTING.md) for workflows.
+- Brand assets and guidelines live in [`docs/brand/`](docs/brand/README.md); app icons and the favicon live in `web/public/`. Keep the Keep geometry, the copper gate and the approved palette intact, and self-host fonts only.
 
 ## Invariants
 
 - Never weaken [security controls](SECURITY.md). The API has no authentication. Keep both listeners on loopback. Preserve IPv4/IPv6 Host validation, JSON enforcement, request limits, timeouts, generic errors, same-origin proxying and production CSP. No permissive CORS or raw HTML from feeds.
 - Keep feed HTTPS, redirect, timeout, byte and page limits. Protect concurrent sync, previous good results on failure, user decisions and sync-only `fixed` transitions.
 - Keep `DATABASE_URL` and the `sqlite://vulnwatch.db` default. Use parameterized SQL, transactions and foreign keys. Never edit, rename or reorder historical migrations. Append forward migrations under `migrations/` and test upgrades separately.
-- Use temporary or in-memory databases and synthetic inputs for tests. Never touch the real database during testing. Keep secrets, `.env`, inventories, database files, logs and build output out of Git. Keep both lockfiles.
+- Use temporary or in-memory databases and synthetic inputs for tests. Never open the user's existing database for testing or verification, even read-only: SQLite can checkpoint its WAL and remove the `-wal`/`-shm` sidecars when the last connection closes. Work only from an isolated, consistent snapshot in a private temporary directory, made while the app is stopped by copying the database together with its sidecars. Never reconstruct, restore or delete the user's WAL/SHM files. Keep secrets, `.env`, inventories, database files, logs and build output out of Git. Keep both lockfiles.
 
 ## Build, verify and finish
 

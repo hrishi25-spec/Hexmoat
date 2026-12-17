@@ -1,30 +1,40 @@
-# Security Hub roadmap
+# Hexmoat roadmap
 
-Phase numbers describe the proposed development sequence. The original Vuln Watch MVP shipped first. Phase 0 groups the later restructuring that lets Security Hub grow around it. Only Vuln Watch runs today. Later phases are proposals with no delivery dates.
+Hexmoat is an open-source cybersecurity intelligence and security posture management platform. **Vuln Watch** is the only implemented module today. Every later phase is a proposal with no delivery date, and future modules stay documentation-only until their own scope is agreed and implemented.
+
+## Product ecosystem
+
+1. Vuln Watch
+2. Asset Intelligence
+3. Threat Intelligence
+4. Attack Surface Monitoring
+5. Risk & Posture
+6. Security Reporting
+
+CTF Notebook and Secure Share are excluded from the current product scope.
+
+## Development phases
 
 | Phase | Status | Scope |
 | --- | --- | --- |
-| 0 | Implemented locally | [Security Hub architectural restructuring](implementation/phase-0-report.md), common shell, module boundaries and compatibility checks |
-| 1 | Completed | [Original Vuln Watch MVP](modules/vuln-watch/README.md) with manual watchlists, OSV, CISA KEV, priorities and match status |
-| 2 | Proposed next | Automatic software inventory and asset discovery |
-| 3 | Proposed | Background synchronization, job outcomes and scan history |
-| 4 | Proposed | Notifications and expanded vulnerability intelligence, including potential NVD and EPSS enrichment |
-| 5 | Proposed | Shared Security Hub infrastructure where multiple modules need the same inventory, scheduling, settings or notification behavior |
-| 6 | Proposed | Mini SIEM for local journald events, authentication analysis, detections and incident timelines |
-| 7 | Proposed | Network Monitor for inventory and change detection on explicitly authorized systems and networks |
-| 8 | Proposed | Phishing Analyzer for defensive email and URL inspection with isolated, restricted fetching |
-| 9 | Proposed | CTF Notebook for searchable private research and lab notes |
-| 10 | Proposed | Secure Share with client-side encryption, ciphertext storage and expiry policies |
-| 11 | Proposed | Cross-module security event and threat correlation |
+| 0 | Completed | Platform foundation, common shell, module boundaries and compatibility checks ([report](implementation/phase-0-report.md)) |
+| 0.5 | Current | Hexmoat transition: official identity, typography, brand assets and documentation ([report](implementation/phase-0.5-report.md)) |
+| 1 | Next | Vuln Watch maturity: usability, reliability and vulnerability-intelligence depth |
+| 2 | Proposed | Asset Intelligence: opt-in software inventory and asset discovery |
+| 3 | Proposed | Threat Intelligence: advisory, exploitation and threat-context enrichment |
+| 4 | Proposed | Attack Surface Monitoring: inventory and change detection on explicitly authorized systems and networks |
+| 5 | Proposed | Risk & Posture: shared risk model, prioritization and posture views |
+| 6 | Proposed | Security Reporting and the unified dashboard |
+| 7 | Proposed | Hexmoat v1.0: a stable, documented platform release |
+
+Phase numbers describe the product sequence, not a commitment to ship every item. The original Vuln Watch MVP shipped before the Phase 0 restructuring. See the [architecture](architecture.md) for current boundaries.
 
 ## Next development work
 
-Begin Phase 2 with a read-only, opt-in Arch Linux inventory design. Work through these questions before enabling automatic matching.
+Phase 0.5 stops the rebranding work: no functional module is added while the identity change is reviewed. Phase 1 then works on Vuln Watch within its existing contract. Candidate work, drawn from the module's documented limitations, includes:
 
-- **Provenance.** Distinguish pacman-managed repository packages, foreign packages and confirmed AUR provenance. Keep distribution release numbers separate from upstream versions.
-- **Coverage.** Define inputs for Python environments, Node.js dependency trees, Rust dependencies and SBOM import. Record what each source can establish and represent uncertainty explicitly.
-- **Reconciliation.** Track version changes while preserving manual assets, notes and finding history. Preview additions and conflicts before modifying a watchlist.
-- **Privacy.** Show what will leave the machine and require an explicit choice before sending discovered coordinates to an external feed. Avoid exporting a full local inventory by default.
-- **Verification.** Use fixture inventories and temporary databases to test duplicate identities, distribution backports, version changes, removals, interrupted imports and mapping errors.
+- Scheduled or background synchronization with visible job outcomes and scan history.
+- Notifications and richer vulnerability context such as EPSS or NVD enrichment, if a feed decision is made.
+- Faster review flows for long watchlists while keeping sync sequential and polite to the public APIs.
 
-The [architecture](architecture.md#extending-the-platform) keeps this work close to Vuln Watch's validation and matching logic. Inventory can become a shared capability when another consumer needs the same asset model.
+Automatic software inventory belongs to Asset Intelligence (Phase 2). Its open design questions are provenance (repository packages versus foreign or AUR packages), coverage across language ecosystems and SBOM import, reconciliation without losing notes or status history, privacy of what leaves the machine, and fixture-based verification. The [architecture](architecture.md#extending-the-platform) keeps that work close to Vuln Watch's validation and matching logic.

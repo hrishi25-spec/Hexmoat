@@ -1,4 +1,4 @@
-//! Security Hub process entry point. Configuration, shared handles and
+//! Hexmoat process entry point. Configuration, shared handles and
 //! graceful shutdown live here. HTTP policy and handlers live in routes.
 
 mod routes;
@@ -192,7 +192,7 @@ async fn main() -> ExitCode {
     tracing::info!(
         database = %config.resolved_db_path,
         bind = %bind_addr,
-        "starting Security Hub server"
+        "starting Hexmoat server"
     );
 
     let app = build_router(

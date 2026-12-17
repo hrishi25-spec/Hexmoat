@@ -31,8 +31,8 @@ export default function App() {
         <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
           <div className="flex items-center gap-2.5 sm:gap-3">
             <BrandMark />
-            <h1 className="text-base font-semibold tracking-tight text-ink">
-              Security Hub
+            <h1 className="font-display text-[15px] font-bold uppercase tracking-[0.14em] text-ink">
+              Hexmoat
             </h1>
             <span className="border-l border-border-strong pl-2.5 text-sm font-medium text-ink sm:pl-3">
               Vuln Watch
