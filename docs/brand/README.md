@@ -4,7 +4,7 @@
 
 Open-source cybersecurity intelligence and security posture management platform. The identity is **The Keep** (Design 3, originally created by Grok): an outer hexagonal curtain, an empty courtyard and an east-facing copper gate. Preserve the geometry, proportions and gate colour.
 
-**Created with Grok.** See the [brand and trademark policy](../../TRADEMARKS.md) and [NOTICE](../../NOTICE) for permitted identity usage, artwork provenance and third-party rights. Attribution is not a substitute for any required provider permission.
+**Created with Grok.** See the [brand and trademark policy](../../TRADEMARKS.md) and [NOTICE](../../NOTICE) for permitted identity usage, artwork provenance and third-party rights. On 17 December 2026, the project owner confirmed permission to use the artwork for Hexmoat. This records the owner's confirmation, not independent legal clearance; applicable provider terms and attribution requirements continue to apply.
 
 ## Contents
 
